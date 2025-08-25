@@ -1,82 +1,43 @@
-# Lightweight React Template for KAVIA
+# Trip Tracker Frontend (React)
 
-This project provides a minimal React template with a clean, modern UI and minimal dependencies.
+A modern, minimalistic, mobile-first frontend for Trip Tracker. It lets travelers:
+- Onboard with demo data
+- Create/manage trips (name, dates, budget, currency)
+- Add expenses (quick add, category, note, who paid)
+- View dashboard (total spent, remaining, daily allowance, by category)
+- Use group mode (split expenses, balances, who owes whom)
+- Receive overspending alerts and tips
+- See trip summary and export data (CSV or browser Print → PDF)
+- One-click deploy friendly (no extra services required)
 
-## Features
+## Quick Start
 
-- **Lightweight**: No heavy UI frameworks - uses only vanilla CSS and React
-- **Modern UI**: Clean, responsive design with KAVIA brand styling
-- **Fast**: Minimal dependencies for quick loading times
-- **Simple**: Easy to understand and modify
+- npm install
+- npm start
+- open http://localhost:3000
 
-## Getting Started
+Demo data loads automatically on first run and is stored in localStorage.
 
-In the project directory, you can run:
+## Environment
 
-### `npm start`
+Optionally set backend API base (future integration):
+- REACT_APP_API_BASE=https://your-backend.example.com
 
-Runs the app in development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Currently, data uses localStorage via src/services/api.js. Replace with real REST calls when backend is ready.
 
-### `npm test`
+## Build
 
-Launches the test runner in interactive watch mode.
+- npm run build
 
-### `npm run build`
+## Project Structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- src/context/AppContext.js — global state (trips, expenses, stats, alerts)
+- src/services/api.js — data service (localStorage, easy to swap to REST)
+- src/components/* — UI components (Header, Sidebar, Dashboard, Expenses, GroupSplit, Summary, Settings)
+- src/utils/format.js — helpers for currency/date and CSV export
+- src/theme.js — colors, spacing, constants
 
-## Customization
+## Notes
 
-### Colors
-
-The main brand colors are defined as CSS variables in `src/App.css`:
-
-```css
-:root {
-  --kavia-orange: #E87A41;
-  --kavia-dark: #1A1A1A;
-  --text-color: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --border-color: rgba(255, 255, 255, 0.1);
-}
-```
-
-### Components
-
-This template uses pure HTML/CSS components instead of a UI framework. You can find component styles in `src/App.css`. 
-
-Common components include:
-- Buttons (`.btn`, `.btn-large`)
-- Container (`.container`)
-- Navigation (`.navbar`)
-- Typography (`.title`, `.subtitle`, `.description`)
-
-## Learn More
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- PDF export uses browser's Print dialog (File → Print → Save as PDF)
+- Fully responsive; sidebar collapses on mobile, sticky bottom actions for quick add
